@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HeyEnglish Video Publisher — App Homepage &amp; Privacy Policy</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      max-width: 780px;
+      margin: 48px auto;
+      padding: 0 24px;
+      color: #1f2937;
+      background: #f9fafb;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    h1 { margin-top: 0; color: #111827; font-size: 1.75rem; }
+    h2 { margin-top: 28px; color: #111827; font-size: 1.2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    ul { padding-left: 20px; }
+    footer { margin-top: 32px; font-size: 0.85rem; color: #6b7280; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <span class="badge">Internal Single-Channel Publishing Tool</span>
+    <h1>HeyEnglish Video Publisher</h1>
+    <p>
+      <strong>HeyEnglish Video Publisher</strong> is a personal, single-user automation tool
+      used exclusively by the channel owner to upload and schedule original educational English
+      Shorts and videos to the <strong>Hey English Flashcard</strong> channel through the official
+      YouTube Data API v3.
+    </p>
+
+    <h2>How It Works</h2>
+    <ul>
+      <li>Reads video metadata (title, description, tags, and schedule) from the owner's private Google Sheet.</li>
+      <li>Downloads the owner's video file from their private Google Drive folder.</li>
+      <li>Uploads and schedules the video via the official <code>videos.insert</code> and <code>thumbnails.set</code> API endpoints using OAuth 2.0 (<code>youtube.upload</code> scope only).</li>
+    </ul>
+
+    <h2>Privacy Policy</h2>
+    <p>
+      This is a personal single-user tool used only by the channel owner to upload videos to
+      <strong>Hey English Flashcard</strong>. No third-party user data is collected, accessed,
+      stored, or shared.
+    </p>
+    <ul>
+      <li><strong>No external users:</strong> Public users cannot sign in or connect their accounts to this application.</li>
+      <li><strong>Minimal permissions:</strong> Requests only the <code>https://www.googleapis.com/auth/youtube.upload</code> scope needed to upload videos to the owner's own channel.</li>
+      <li><strong>Token security:</strong> OAuth credentials are stored privately by the owner in encrypted repository secrets and are never shared with third parties.</li>
+      <li><strong>Revocation:</strong> The owner can revoke API access at any time from Google Account Security settings.</li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>
+      Channel / Developer Owner: <strong>Hey English Flashcard</strong><br />
+      For questions regarding this internal tool, contact the channel owner directly via the channel's business email.
+    </p>
+
+    <footer>
+      Last updated: December 2026
+    </footer>
+  </div>
+</body>
+</html>
