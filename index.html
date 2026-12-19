@@ -8,8 +8,8 @@
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       line-height: 1.6;
-      max-width: 780px;
-      margin: 48px auto;
+      max-width: 820px;
+      margin: 40px auto;
       padding: 0 24px;
       color: #1f2937;
       background: #f9fafb;
@@ -21,6 +21,16 @@
       padding: 32px;
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
     }
+    nav {
+      display: flex;
+      gap: 16px;
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    nav a { color: #1d4ed8; text-decoration: none; font-weight: 600; }
+    nav a:hover { text-decoration: underline; }
     h1 { margin-top: 0; color: #111827; font-size: 1.75rem; }
     h2 { margin-top: 28px; color: #111827; font-size: 1.2rem; border-bottom: 1px solid #e5e7eb; padding-bottom: 6px; }
     .badge {
@@ -33,49 +43,64 @@
       font-weight: 600;
       margin-bottom: 12px;
     }
+    a { color: #1d4ed8; }
     ul { padding-left: 20px; }
-    footer { margin-top: 32px; font-size: 0.85rem; color: #6b7280; }
+    footer { margin-top: 32px; font-size: 0.85rem; color: #6b7280; border-top: 1px solid #e5e7eb; padding-top: 16px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <span class="badge">Internal Single-Channel Publishing Tool</span>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#youtube-api">YouTube API Usage</a>
+      <a href="#privacy-policy">Privacy Policy</a>
+      <a href="#data-deletion">Data &amp; Access Deletion</a>
+    </nav>
+
+    <span class="badge" id="home">Internal Single-Channel Publishing Tool</span>
     <h1>HeyEnglish Video Publisher</h1>
     <p>
       <strong>HeyEnglish Video Publisher</strong> is a personal, single-user automation tool
       used exclusively by the channel owner to upload and schedule original educational English
-      Shorts and videos to the <strong>Hey English Flashcard</strong> channel through the official
-      YouTube Data API v3.
+      Shorts and videos to the <strong>HeyEnglish - FlashCards</strong> (<code>@HeyEnglish2.0</code>)
+      YouTube channel through the official YouTube Data API v3.
     </p>
 
-    <h2>How It Works</h2>
+    <h2 id="youtube-api">YouTube API Services Usage &amp; Terms</h2>
     <ul>
       <li>Reads video metadata (title, description, tags, and schedule) from the owner's private Google Sheet.</li>
       <li>Downloads the owner's video file from their private Google Drive folder.</li>
-      <li>Uploads and schedules the video via the official <code>videos.insert</code> and <code>thumbnails.set</code> API endpoints using OAuth 2.0 (<code>youtube.upload</code> scope only).</li>
+      <li>Uploads and schedules the video via the official <code>videos.insert</code> and <code>thumbnails.set</code> API endpoints using OAuth 2.0 (<code>https://www.googleapis.com/auth/youtube.upload</code> scope only).</li>
+      <li>This client uses <strong>YouTube API Services</strong>. By using this tool, the owner agrees to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</li>
     </ul>
 
-    <h2>Privacy Policy</h2>
+    <h2 id="privacy-policy">Privacy Policy</h2>
     <p>
       This is a personal single-user tool used only by the channel owner to upload videos to
-      <strong>Hey English Flashcard</strong>. No third-party user data is collected, accessed,
+      <strong>HeyEnglish - FlashCards</strong>. No third-party user data is collected, accessed,
       stored, or shared.
     </p>
     <ul>
-      <li><strong>No external users:</strong> Public users cannot sign in or connect their accounts to this application.</li>
+      <li><strong>No external users:</strong> Public users cannot sign in or connect their Google or YouTube accounts to this application.</li>
       <li><strong>Minimal permissions:</strong> Requests only the <code>https://www.googleapis.com/auth/youtube.upload</code> scope needed to upload videos to the owner's own channel.</li>
-      <li><strong>Token security:</strong> OAuth credentials are stored privately by the owner in encrypted repository secrets and are never shared with third parties.</li>
-      <li><strong>Revocation:</strong> The owner can revoke API access at any time from Google Account Security settings.</li>
+      <li><strong>Google Privacy Policy:</strong> Refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> for information on how Google handles API data.</li>
+    </ul>
+
+    <h2 id="data-deletion">Data Storage, Retention &amp; Revocation (Deletion Policy)</h2>
+    <ul>
+      <li><strong>Zero third-party storage:</strong> No external database or user-data storage exists. Video files remain in the owner's private Google Drive and YouTube channel.</li>
+      <li><strong>Token security:</strong> The owner's OAuth refresh token is stored privately in encrypted GitHub Actions repository secrets and is never shared with third parties.</li>
+      <li><strong>Access revocation &amp; deletion:</strong> The owner can revoke this application's access and delete its OAuth grant at any time via the <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google Security Settings (Third-party access)</a> page, or delete the stored secret from the private repository.</li>
     </ul>
 
     <h2>Contact</h2>
     <p>
-      Channel / Developer Owner: <strong>Hey English Flashcard</strong><br />
-      For questions regarding this internal tool, contact the channel owner directly via the channel's business email.
+      Channel / Developer Owner: <strong>HeyEnglish - FlashCards</strong> (<code>@HeyEnglish2.0</code>)<br />
+      For questions regarding this internal tool, contact the channel owner directly via the channel's listed business email.
     </p>
 
     <footer>
-      Last updated: December 2026
+      HeyEnglish Video Publisher · <a href="#privacy-policy">Privacy Policy</a> · <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>
     </footer>
   </div>
 </body>
